@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../site.config';
+
+// Carga opcional: si existe src/assets/profile/avatar.(png|jpg|webp), se usa.
+// Si no, se muestra un círculo con la inicial del nickname.
+const avatars = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/profile/avatar.{png,jpg,jpeg,webp}',
+	{ eager: true }
+);
+const avatarModule = Object.values(avatars)[0];
+const avatar = avatarModule?.default;
+---
+
+<div class="profile-banner">
+	<div class="profile-avatar">
+		{
+			avatar ? (
+				<Image src={avatar} alt="" width={180} height={180} />
+			) : (
+				<span aria-hidden="true">{profile.name.slice(0, 1)}</span>
+			)
+		}
+	</div>
+	<div class="profile-text">
+		<p class="profile-name">{profile.name}</p>
+		<p class="profile-tagline">{profile.tagline}</p>
+	</div>
+</div>
+
+<style>
+	.profile-banner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 0.85rem;
+		padding: 2rem 1.5rem;
+		margin: 0.5rem 0.5rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 10px;
+		background: var(--sl-color-bg-nav);
+	}
+	.profile-avatar {
+		flex-shrink: 0;
+		width: 11.25rem;
+		height: 11.25rem;
+		border-radius: 50%;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+		font-family: 'Space Grotesk', var(--sl-font);
+		font-weight: 600;
+		font-size: 3.5rem;
+	}
+	.profile-avatar :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.profile-text {
+		min-width: 0;
+	}
+	.profile-name {
+		margin: 0;
+		font-family: 'Space Grotesk', var(--sl-font);
+		font-weight: 600;
+		font-size: 1.4rem;
+		color: var(--sl-color-white);
+	}
+	.profile-tagline {
+		margin: 0.35rem 0 0;
+		font-size: 1.1rem;
+		line-height: 1.45;
+		color: var(--sl-color-gray-3);
+	}
+</style>

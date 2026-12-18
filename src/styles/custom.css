@@ -1,0 +1,122 @@
+@layer fonts {
+	@import '@fontsource/space-grotesk/500.css';
+	@import '@fontsource/space-grotesk/600.css';
+	@import '@fontsource/ibm-plex-sans/400.css';
+	@import '@fontsource/ibm-plex-sans/500.css';
+	@import '@fontsource/ibm-plex-mono/400.css';
+	@import '@fontsource/ibm-plex-mono/500.css';
+}
+
+:root {
+	/* Tipografía */
+	--sl-font: 'IBM Plex Sans', system-ui, sans-serif;
+	--sl-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+	/* Colores semánticos propios (no cambian entre light/dark) */
+	--cj-os-linux: #4fae9b;
+	--cj-os-windows: #7294e8;
+	--cj-diff-easy: #6fbf73;
+	--cj-diff-medium: #d9a53f;
+	--cj-diff-hard: #e0853f;
+	--cj-diff-insane: #d9506b;
+}
+
+/* Tema oscuro (por defecto) — plum-charcoal en vez del típico negro puro */
+:root[data-theme='dark'] {
+	--cj-accent: #d9748d;
+	--cj-accent-high: #f0a9ba;
+
+	--sl-color-accent-low: #3a2430;
+	--sl-color-accent: var(--cj-accent);
+	--sl-color-accent-high: var(--cj-accent-high);
+
+	--sl-color-white: #f1eef4;
+	--sl-color-gray-1: #ebe8ef;
+	--sl-color-gray-2: #c7c2d1;
+	--sl-color-gray-3: #a097ab;
+	--sl-color-gray-4: #726a7d;
+	--sl-color-gray-5: #4a4556;
+	--sl-color-gray-6: #322e3d;
+	--sl-color-gray-7: #211e29;
+	--sl-color-black: #14121a;
+
+	--sl-color-bg: #14121a;
+	--sl-color-bg-nav: #181620;
+	--sl-color-bg-sidebar: #181620;
+	--sl-color-bg-inline-code: #221f2b;
+	--sl-color-hairline-light: #322e3d;
+	--sl-color-hairline: #2a2733;
+}
+
+/* Tema claro */
+:root[data-theme='light'] {
+	--cj-accent: #b6435d;
+	--cj-accent-high: #8f2f45;
+
+	--sl-color-accent-low: #f6dde3;
+	--sl-color-accent: var(--cj-accent);
+	--sl-color-accent-high: var(--cj-accent-high);
+
+	--sl-color-white: #1c1a22;
+	--sl-color-gray-1: #2c2935;
+	--sl-color-bg: #fbfaf9;
+	--sl-color-bg-nav: #f3f1f4;
+	--sl-color-bg-sidebar: #f3f1f4;
+	--sl-color-hairline: #e3dfe6;
+	--sl-color-hairline-light: #ece8ee;
+}
+
+/* Encabezados con la display type, con su propio carácter */
+h1,
+h2,
+h3,
+h4,
+.site-title {
+	font-family: 'Space Grotesk', var(--sl-font);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* Bordes rectos y discretos en vez del kit de tarjetas SaaS redondeadas */
+:root {
+	--sl-nav-height: 3.75rem;
+	/* Sidebar más ancho para que el banner de perfil respire */
+	--sl-sidebar-width: 23rem;
+}
+
+/* Landing page (index.mdx) */
+.landing-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1rem;
+	max-width: 56rem;
+	margin: 0 auto;
+}
+.landing-lede {
+	max-width: 44rem;
+	margin: 0 auto 2rem;
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-gray-2);
+	text-align: center;
+}
+
+/* Ajuste puntual y moderado (no el "zoom" de la vuelta anterior) de:
+   nav del sidebar, buscador, índice "On this page" y selector de tema. */
+#starlight__sidebar .large {
+	font-size: 1.3rem;
+}
+#starlight__sidebar a {
+	font-size: 1.15rem;
+}
+site-search button[data-open-modal] {
+	font-size: 1.15rem;
+}
+.right-sidebar-panel h2 {
+	font-size: 1.5rem;
+}
+.right-sidebar-panel a {
+	font-size: 1.05rem;
+}
+starlight-theme-select select {
+	font-size: 1.15rem;
+}

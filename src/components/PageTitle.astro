@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import MetaBadges from './MetaBadges.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const data = entry.data as typeof entry.data & {
+	os?: 'linux' | 'windows';
+	difficulty?: 'easy' | 'medium' | 'hard' | 'insane';
+	platform?: string;
+	date?: Date;
+	updated?: Date;
+	tags?: string[];
+	image?: import('astro').ImageMetadata;
+};
+---
+
+{
+	data.image && (
+		<div class="writeup-cover">
+			<Image src={data.image} alt="" width={160} height={160} />
+		</div>
+	)
+}
+<Default {...Astro.props}><slot /></Default>
+<MetaBadges
+	os={data.os}
+	difficulty={data.difficulty}
+	platform={data.platform}
+	date={data.date}
+	updated={data.updated}
+	tags={data.tags}
+/>
+
+<style>
+	.writeup-cover {
+		margin-top: 1rem;
+	}
+	.writeup-cover :global(img) {
+		width: 8rem;
+		height: 8rem;
+		object-fit: cover;
+		border-radius: 8px;
+		border: 1px solid var(--sl-color-hairline);
+	}
+</style>

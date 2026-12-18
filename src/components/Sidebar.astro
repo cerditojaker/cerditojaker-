@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import ProfileBanner from './ProfileBanner.astro';
+---
+
+<ProfileBanner />
+<Default {...Astro.props}><slot /></Default>

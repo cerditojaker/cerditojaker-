@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import MetaBadges from '../../components/MetaBadges.astro';
+import { getWriteups } from '../../utils/writeups';
+
+const writeups = await getWriteups();
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Write-ups',
+		description: 'Todas las máquinas resueltas, filtrables por sistema operativo y dificultad.',
+	}}
+>
+	<div class="filters" role="group" aria-label="Filtrar write-ups">
+		<div class="filter-group">
+			<span class="filter-label">SO</span>
+			<button class="filter-btn is-active" data-filter="os" data-value="all">Todos</button>
+			<button class="filter-btn" data-filter="os" data-value="linux">Linux</button>
+			<button class="filter-btn" data-filter="os" data-value="windows">Windows</button>
+		</div>
+		<div class="filter-group">
+			<span class="filter-label">Dificultad</span>
+			<button class="filter-btn is-active" data-filter="difficulty" data-value="all">Todas</button>
+			<button class="filter-btn" data-filter="difficulty" data-value="easy">Easy</button>
+			<button class="filter-btn" data-filter="difficulty" data-value="medium">Medium</button>
+			<button class="filter-btn" data-filter="difficulty" data-value="hard">Hard</button>
+			<button class="filter-btn" data-filter="difficulty" data-value="insane">Insane</button>
+		</div>
+	</div>
+
+	<p class="result-count" id="result-count" aria-live="polite"></p>
+
+	<ul class="writeup-list" id="writeup-list">
+		{
+			writeups.map((w) => (
+				<li
+					class="writeup-item"
+					data-os={w.data.os ?? ''}
+					data-difficulty={w.data.difficulty ?? ''}
+				>
+					<a href={`/${w.id}/`}>
+						<span class="writeup-thumb" aria-hidden="true">
+							{w.data.image ? (
+								<Image src={w.data.image} alt="" width={112} height={112} />
+							) : (
+								<span class="writeup-thumb-fallback">{w.data.title.slice(0, 1)}</span>
+							)}
+						</span>
+						<span class="writeup-main">
+							<span class="writeup-title">{w.data.title}</span>
+							<MetaBadges
+								os={w.data.os}
+								difficulty={w.data.difficulty}
+								platform={w.data.platform}
+								date={w.data.date}
+								compact
+							/>
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+
+	{writeups.length === 0 && <p>Todavía no hay write-ups publicados.</p>}
+</StarlightPage>
+
+<style>
+	.filters {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.filter-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.filter-label {
+		font-family: var(--sl-font-mono);
+		font-size: 0.8rem;
+		color: var(--sl-color-gray-3);
+		margin-right: 0.35rem;
+		min-width: 5.5rem;
+	}
+	.filter-btn {
+		font-family: var(--sl-font-mono);
+		font-size: 0.8rem;
+		background: transparent;
+		border: 1px solid var(--sl-color-hairline);
+		color: var(--sl-color-gray-2);
+		border-radius: 3px;
+		padding: 0.25rem 0.65rem;
+		cursor: pointer;
+	}
+	.filter-btn:hover {
+		border-color: var(--sl-color-gray-4);
+	}
+	.filter-btn.is-active {
+		color: var(--sl-color-accent-high);
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+	}
+	.result-count {
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-3);
+		margin: 0 0 0.75rem;
+	}
+	.writeup-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.writeup-item a {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 4px;
+		text-decoration: none;
+		color: var(--sl-color-white);
+	}
+	.writeup-item a:hover {
+		border-color: var(--sl-color-gray-4);
+		background: var(--sl-color-bg-nav);
+	}
+	.writeup-thumb {
+		flex-shrink: 0;
+		width: 6.5rem;
+		height: 6.5rem;
+		border-radius: 8px;
+		overflow: hidden;
+		border: 1px solid var(--sl-color-hairline);
+	}
+	.writeup-thumb :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.writeup-thumb-fallback {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-family: 'Space Grotesk', var(--sl-font);
+		font-weight: 600;
+		font-size: 2rem;
+		color: var(--sl-color-accent-high);
+		background: var(--sl-color-accent-low);
+	}
+	.writeup-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		min-width: 0;
+	}
+	.writeup-title {
+		font-family: 'Space Grotesk', var(--sl-font);
+		font-weight: 600;
+		font-size: 1.05rem;
+	}
+	.writeup-item[hidden] {
+		display: none;
+	}
+</style>
+
+<script>
+	const state = { os: 'all', difficulty: 'all' };
+	const list = document.getElementById('writeup-list')!;
+	const items = Array.from(list.querySelectorAll<HTMLLIElement>('.writeup-item'));
+	const countEl = document.getElementById('result-count')!;
+
+	function applyFilters() {
+		let visible = 0;
+		for (const item of items) {
+			const matchesOs = state.os === 'all' || item.dataset.os === state.os;
+			const matchesDifficulty =
+				state.difficulty === 'all' || item.dataset.difficulty === state.difficulty;
+			const show = matchesOs && matchesDifficulty;
+			item.hidden = !show;
+			if (show) visible++;
+		}
+		countEl.textContent = `${visible} write-up${visible === 1 ? '' : 's'}`;
+	}
+
+	document.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const { filter, value } = btn.dataset as { filter: 'os' | 'difficulty'; value: string };
+			state[filter] = value;
+			document
+				.querySelectorAll<HTMLButtonElement>(`.filter-btn[data-filter="${filter}"]`)
+				.forEach((b) => b.classList.toggle('is-active', b === btn));
+			applyFilters();
+		});
+	});
+
+	applyFilters();
+</script>

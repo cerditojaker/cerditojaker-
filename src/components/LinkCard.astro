@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+	title: string;
+	href: string;
+	imageKey: 'writeups' | 'apuntes';
+	fallback: string; // una letra o emoji corto si no hay imagen
+}
+
+const { title, href, imageKey, fallback } = Astro.props;
+
+// Carga opcional: si existe src/assets/cards/<imageKey>.(png|jpg|webp), se usa.
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/cards/{writeups,apuntes}.{png,jpg,jpeg,webp}',
+	{ eager: true }
+);
+const match = Object.entries(images).find(([path]) => path.includes(`/${imageKey}.`));
+const image = match?.[1]?.default;
+---
+
+<a class="link-card" href={href}>
+	<span class="link-card-icon">
+		{image ? <Image src={image} alt="" width={96} height={96} /> : <span>{fallback}</span>}
+	</span>
+	<span class="link-card-body">
+		<span class="link-card-title">{title}</span>
+		<span class="link-card-desc"><slot /></span>
+	</span>
+</a>
+
+<style>
+	.link-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		align-items: flex-start;
+		padding: 1.5rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 8px;
+		text-decoration: none;
+		color: inherit;
+	}
+	.link-card:hover {
+		border-color: var(--sl-color-gray-4);
+		background: var(--sl-color-bg-nav);
+	}
+	.link-card-icon {
+		flex-shrink: 0;
+		width: 6rem;
+		height: 6rem;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--sl-color-accent-low);
+		overflow: hidden;
+		font-size: 2.5rem;
+	}
+	.link-card-icon :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.link-card-title {
+		display: block;
+		font-family: 'Space Grotesk', var(--sl-font);
+		font-weight: 600;
+		font-size: 1.3rem;
+		color: var(--sl-color-white);
+		margin-bottom: 0.4rem;
+	}
+	.link-card-desc {
+		display: block;
+		font-size: 0.95rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.55;
+	}
+	.link-card-desc :global(a) {
+		color: var(--sl-color-accent-high);
+	}
+</style>

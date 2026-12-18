@@ -1,0 +1,28 @@
+---
+title: cerditojaker
+description: Apuntes y write-ups de máquinas — notas de un estudiante de ciberseguridad.
+pagefind: false
+sidebar:
+  hidden: true
+prev: false
+next: false
+editUrl: false
+tableOfContents: false
+---
+
+import LinkCard from '../../components/LinkCard.astro';
+
+<div class="landing-lede">
+	Notas de estudio y write-ups de máquinas, ordenados para no volver a perderlos.
+</div>
+
+<div class="landing-grid">
+	<LinkCard title="Write-ups" href="/writeups/" imageKey="writeups" fallback="🖥️">
+		Resoluciones paso a paso de máquinas (HTB, THM y similares), filtrables por
+		sistema operativo y dificultad.
+	</LinkCard>
+	<LinkCard title="Apuntes" href="/apuntes/plantilla/" imageKey="apuntes" fallback="📝">
+		Notas por tema: enumeración, Active Directory, web, escalada de
+		privilegios y lo que vaya aprendiendo por el camino.
+	</LinkCard>
+</div>

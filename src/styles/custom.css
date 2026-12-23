@@ -25,6 +25,11 @@
 :root[data-theme='dark'] {
 	--cj-accent: #d9748d;
 	--cj-accent-high: #f0a9ba;
+	/* Segundo acento (teal), para que el contenido no dependa solo del rosa */
+	--cj-accent-2: #45b8ae;
+	--cj-accent-2-high: #7bd4cb;
+	--cj-inline-code-bg: #3a2440;
+	--cj-inline-code-text: #e7b7c7;
 
 	--sl-color-accent-low: #3a2430;
 	--sl-color-accent: var(--cj-accent);
@@ -52,6 +57,10 @@
 :root[data-theme='light'] {
 	--cj-accent: #b6435d;
 	--cj-accent-high: #8f2f45;
+	--cj-accent-2: #1f8c82;
+	--cj-accent-2-high: #156b63;
+	--cj-inline-code-bg: #f6e3ea;
+	--cj-inline-code-text: #96314a;
 
 	--sl-color-accent-low: #f6dde3;
 	--sl-color-accent: var(--cj-accent);
@@ -100,8 +109,8 @@ h4,
 	text-align: center;
 }
 
-/* Ajuste puntual y moderado (no el "zoom" de la vuelta anterior) de:
-   nav del sidebar, buscador, índice "On this page" y selector de tema. */
+/* Ajuste puntual y moderado de: nav del sidebar, buscador, índice "On this
+   page" y selector de tema. */
 #starlight__sidebar .large {
 	font-size: 1.3rem;
 }
@@ -119,4 +128,70 @@ site-search button[data-open-modal] {
 }
 starlight-theme-select select {
 	font-size: 1.15rem;
+}
+
+/* ===== Más vida en el contenido de los write-ups/apuntes ===== */
+.sl-markdown-content :not(pre) > code {
+	background: var(--cj-inline-code-bg);
+	color: var(--cj-inline-code-text);
+	border-radius: 4px;
+	padding: 0.15em 0.4em;
+	font-weight: 500;
+}
+
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+	position: relative;
+	padding-left: 0.85rem;
+	border-left: 3px solid var(--cj-accent);
+}
+.sl-markdown-content h3 {
+	border-left-color: var(--cj-accent-2);
+}
+
+.expressive-code .frame {
+	border-top: 2px solid var(--cj-accent-2);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+/* Bloques de código/scripts colapsables */
+.sl-markdown-content details {
+	margin: 1rem 0;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 8px;
+	overflow: hidden;
+}
+.sl-markdown-content details[open] {
+	border-color: var(--cj-accent-2);
+}
+.sl-markdown-content details summary {
+	cursor: pointer;
+	list-style: none;
+	padding: 0.65rem 1rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.9rem;
+	color: var(--sl-color-gray-1);
+	background: var(--sl-color-bg-nav);
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.sl-markdown-content details summary::-webkit-details-marker {
+	display: none;
+}
+.sl-markdown-content details summary::before {
+	content: '▸';
+	color: var(--cj-accent-2);
+	transition: transform 0.15s ease;
+	flex-shrink: 0;
+}
+.sl-markdown-content details[open] summary::before {
+	transform: rotate(90deg);
+}
+.sl-markdown-content details > :not(summary) {
+	padding: 0 1rem;
+}
+.sl-markdown-content details .expressive-code {
+	margin: 1rem 0;
 }
